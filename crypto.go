@@ -55,11 +55,11 @@ func encodePrivateKey(key any) []byte {
 
 func generateKey(keytype string) (crypto.Signer, error) {
 	switch keytype {
-	case "", "p256", "p-256":
+	case "", "p384", "p-384":
 		// Default key type
-		return ecdsa.GenerateKey(elliptic.P256(), rand.Reader)
-	case "p384", "p-384":
 		return ecdsa.GenerateKey(elliptic.P384(), rand.Reader)
+	case "p256", "p-256":
+		return ecdsa.GenerateKey(elliptic.P256(), rand.Reader)
 	case "rsa", "rsa2048":
 		return rsa.GenerateKey(rand.Reader, 2048)
 	case "rsa3072":
